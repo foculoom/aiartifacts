@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "design",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Define product identities, review rendered experiences, sign off palettes, and record audiovisual proof of work.",
   "author": {
     "name": "Foculoom",
