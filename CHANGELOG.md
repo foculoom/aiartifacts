@@ -21,6 +21,14 @@ The next monthly upstream review remains 2026-12-07.
   the 20,000-triangle per-mesh cap, the 1024² texture-map note and the 120-stud
   light range clamp. The fal model table is a dated catalog snapshot; no model was
   run. Documentation only: no scripts, tests, package release or consumer pin change.
+- Add three generic 3D feel skills: `3d-game-feel-tuning` (camera damping, zoom
+  and occlusion, FOV kicks, rotation-only trauma shake, reduced motion; speed,
+  acceleration, jump arc, coyote time and jump buffer), `roblox-spatial-audio`
+  (Audio API graphs, attenuation curves, per-category listeners and faders,
+  reverb, sidechain ducking, voice budget, upload path for code-generated audio)
+  and `3d-feel-proof-of-work` (a measured PR checklist beside
+  `audio-pr-proof-of-work`). Cite Roblox Creator Hub pages verified 2026-11-27,
+  including the Studio-only `AudioStreamWriter`. Documentation only.
 
 ## Unreleased — Editorial, Design and Release 0.2.0 source
 
