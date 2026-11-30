@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "gamedev",
   "version": "0.1.0",
-  "description": "Build, test and render 3D game source headlessly, and state what a headless run does not prove.",
+  "description": "Build, test and render 3D game source headlessly (Roblox, Godot and three.js), and state what a headless run does not prove.",
   "author": {
     "name": "Foculoom",
     "url": "https://github.com/foculoom"
@@ -18,14 +18,17 @@
     "lune",
     "godot",
     "headless",
-    "testing"
+    "testing",
+    "threejs",
+    "webgl",
+    "webgpu"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Gamedev",
         "shortDescription": "Headless 3D build, test and render checks",
-        "longDescription": "Build, test and render 3D game source headlessly, and state what a headless run does not prove.",
+        "longDescription": "Build, test and render 3D game source headlessly (Roblox, Godot and three.js), and state what a headless run does not prove.",
         "developerName": "Foculoom",
         "category": "Productivity",
         "websiteURL": "https://github.com/foculoom/aiartifacts",

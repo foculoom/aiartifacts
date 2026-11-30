@@ -97,5 +97,30 @@ class VoiceLintTests(unittest.TestCase):
         self.assertGreaterEqual(data["allowed"], 1)
 
 
+    def test_config_in_scripts_folder_is_used(self):
+        self.place("stock.html")
+        (self.work / "scripts").mkdir()
+        (self.work / "scripts" / "voicelint.config.json").write_text(json.dumps({
+            "include": ["."],
+            "allow": [{
+                "file": "stock.html",
+                "contains": "Unlock a seamless way",
+                "reason": "synthetic allowlist coverage",
+            }],
+        }), encoding="utf-8")
+        proc = subprocess.run([NODE, str(SCRIPT), "--json"], cwd=str(self.work),
+                              capture_output=True, text=True)
+        data = json.loads(proc.stdout)
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertGreaterEqual(data["allowed"], 1)
+
+    def test_vendored_script_is_not_scanned(self):
+        (self.work / "scripts").mkdir()
+        shutil.copy(SCRIPT, self.work / "scripts" / "voicelint.mjs")
+        proc, data = self.lint("clean.html")
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertEqual(data["flags"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

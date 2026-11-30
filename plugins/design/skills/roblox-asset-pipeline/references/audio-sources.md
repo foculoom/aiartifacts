@@ -34,7 +34,7 @@ A vendor listing or a `Commercial use` badge is not a substitute for the cited l
 - Product page: MiniMax Music 3. <https://fal.ai/minimax-music-3>
 - Model page: `fal-ai/elevenlabs/tts/eleven-v3`. <https://fal.ai/models/fal-ai/elevenlabs/tts/eleven-v3>
 - Model page: `elevenlabs/music/v2.5`. <https://fal.ai/models/elevenlabs/music/v2.5>
-- Also listed (same family): <https://fal.ai/models/elevenlabs/music> and <https://fal.ai/models/elevenlabs/music/v2>
+- Also listed (same family): <https://fal.ai/models/fal-ai/elevenlabs/music> (v1 endpoint id `fal-ai/elevenlabs/music`) and <https://fal.ai/models/elevenlabs/music/v2>
 - Model page: `fal-ai/lyria3`. <https://fal.ai/models/fal-ai/lyria3>
 - Model page: `fal-ai/lyria3/pro`. <https://fal.ai/models/fal-ai/lyria3/pro>
 - Model page: `elevenlabs/sound-effects/v3`. <https://fal.ai/models/elevenlabs/sound-effects/v3>

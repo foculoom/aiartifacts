@@ -17,8 +17,11 @@ Run the bundled linter on the files that readers will see (pages, interface stri
 ```sh
 node <skill-directory>/scripts/voicelint.mjs
 # optional: --config path/to/voicelint.config.json
+#   (default: ./voicelint.config.json, else ./scripts/voicelint.config.json)
 # optional: --json
 ```
+
+Run it from the project root. A copy of `voicelint.mjs` vendored into the project is skipped, so its own word list is not reported.
 
 The linter looks for:
 
