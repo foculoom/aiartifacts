@@ -1,10 +1,32 @@
 # Changelog
 
-## Last reviewed — 2026-11-26 (America/Los_Angeles)
+## Last reviewed — 2026-11-30 (America/Los_Angeles)
 
-Catalog review of foculoom/aiartifacts at `2dac4dc` plus the source on this
-branch. The published `v0.5.0` tag and existing consumer pins are unchanged.
-The next monthly upstream review remains 2026-12-07.
+Weekly skill sync of foculoom/aiartifacts at `c13da36` against the generic skills
+and review rules used since 2026-11-23. Every cited link in the first-party
+plugins was checked with `curl -sIL`; the vendored `public-skills` copies were
+checked but not edited, because they are pinned to upstream. The published
+`v0.5.0` tag and existing consumer pins are unchanged. The next monthly upstream
+review remains 2026-12-07.
+
+## Unreleased — weekly sync 2026-11-30
+
+- Gamedev: add `threejs-headless-render-test` (three.js scenes and glTF assets in
+  headless Chromium on SwiftShader, WebGL2 or WebGPU, with a deterministic
+  golden-image diff and a deliberate-revert proof). It records what its
+  2026-11-27 CPU-only run did and did not prove, with sources checked
+  2026-11-30 (`three` r187, Playwright 1.65.1). Documentation only.
+- Editorial `human-voice`: `voicelint.mjs` falls back to
+  `scripts/voicelint.config.json` when there is no root config, and skips a
+  vendored copy of itself so its own word list is not reported. Two tests added
+  (both fail on the previous script).
+- Design `experience-review`: check the feeling the brief asks a key moment to
+  leave, and count on-screen words so instructions that an icon or learning by
+  doing could replace are flagged; accessibility labels, captions and legal text
+  stay.
+- Links: the fal ElevenLabs Music v1 page moved to `fal-ai/elevenlabs/music`
+  (the old path returned 404); the Eiserloh GDC 2016 camera talk now points at
+  GDC Vault because the slide PDF host returned HTTP 500.
 
 ## Unreleased — Gamedev 0.1.0 source: headless 3D build and test
 

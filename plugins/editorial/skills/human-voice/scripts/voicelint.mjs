@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // voicelint: flags stock AI wording and stiff formulas in user-facing copy.
 // Dependency-free. Usage: node scripts/voicelint.mjs [--json] [--config path] [--no-allow]
-// Config (voicelint.config.json at repo root): { include: [paths], exclude: [substrings], allow: [{file, contains, rule?, reason}] }
+// Config (voicelint.config.json at repo root, else scripts/voicelint.config.json): { include: [paths], exclude: [substrings], allow: [{file, contains, rule?, reason}] }
 // This is a style lint, not an authorship test. See ../references/sources.md.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, extname } from 'node:path';
@@ -10,7 +10,7 @@ const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
 const opt = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
 const root = process.cwd();
-const configPath = opt('--config', join(root, 'voicelint.config.json'));
+const configPath = opt('--config', [join(root, 'voicelint.config.json'), join(root, 'scripts', 'voicelint.config.json')].find((p) => existsSync(p)) || join(root, 'voicelint.config.json'));
 const config = existsSync(configPath) ? JSON.parse(readFileSync(configPath, 'utf8')) : { include: ['.'] };
 const allow = flag('--no-allow') ? [] : config.allow || [];
 const NAMES = [...(config.properNames || [])];
@@ -59,7 +59,7 @@ function* walk(p) {
   const rel = '/' + relative(root, full) + (st.isDirectory() ? '/' : '');
   if (SKIP.some((s) => rel.includes(s))) return;
   if (st.isDirectory()) { for (const n of readdirSync(full).sort()) yield* walk(join(p, n)); return; }
-  if (EXT.has(extname(full)) && !/package(-lock)?\.json$|voicelint\.config\.json$|wrangler|site-standards|architecture|\.generated\./.test(full)) yield relative(root, full);
+  if (EXT.has(extname(full)) && !/package(-lock)?\.json$|voicelint\.config\.json$|voicelint\.mjs$|wrangler|site-standards|architecture|\.generated\./.test(full)) yield relative(root, full);
 }
 
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;|&rsquo;|&lsquo;/g, "'").replace(/&mdash;/g, '—').replace(/&ndash;/g, '–').replace(/&nbsp;|&middot;/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));

@@ -9,7 +9,7 @@ Camera, movement and accessibility sources come first; audio sources follow.
 - Roblox, GroundController and ControllerManager: https://create.roblox.com/docs/reference/engine/classes/GroundController and https://create.roblox.com/docs/reference/engine/classes/ControllerManager
 - Roblox, Character Controller Library (beta): https://create.roblox.com/docs/characters/character-controller-library and https://create.roblox.com/docs/characters/character-controller-library/quick-start
 - Roblox, Accessibility guidelines (ReducedMotionEnabled, sound non-reliance, volume groups): https://create.roblox.com/docs/production/publishing/accessibility
-- Squirrel Eiserloh, "Math for Game Programmers: Juicing Your Cameras With Math", GDC 2016: http://www.mathforgameprogrammers.com/gdc2016/GDC2016_Eiserloh_Squirrel_JuicingYourCameras.pdf. Covers trauma², Perlin noise, and rotation-only shake in 3D.
+- Squirrel Eiserloh, "Math for Game Programmers: Juicing Your Cameras With Math", GDC 2016, GDC Vault: https://www.gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing (the slide PDF on mathforgameprogrammers.com returned HTTP 500 on 2026-11-30). Covers trauma², Perlin noise, and rotation-only shake in 3D.
 - Microsoft, Xbox Accessibility Guideline 117: https://learn.microsoft.com/xbox/accessibility/xbox-accessibility-guidelines/117
 - Game Accessibility Guidelines, camera/controller movement difference: https://gameaccessibilityguidelines.com/avoid-or-provide-option-to-disable-any-difference-between-controller-movement-and-camera-movement/
 - W3C, WCAG 2.2 SC 2.3.1, Three Flashes or Below Threshold: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html

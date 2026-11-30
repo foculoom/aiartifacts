@@ -57,7 +57,7 @@ Repository tag v0.2.0 pinned Design 0.1.0 with Editorial 0.1.0. Later tags and t
 
 ## Gamedev plugin
 
-The optional [Gamedev plugin](plugins/gamedev/) includes `roblox-rojo-headless-build-test` for linting, unit-testing and building a Roblox place from Luau with Rojo and Lune, including a round-trip check of 3D Instances in the built place, and `godot-headless-3d-render-export` for software-rendered Godot 4 frames, golden-image diffs and Web exports on a machine without a GPU. Both say what a headless run does not prove: engine physics, players and networking, real-GPU rendering and performance still need a playtest on the target platform. They complement the Design plugin's Roblox 3D skills, which cover art direction, visual gates and play passes.
+The optional [Gamedev plugin](plugins/gamedev/) includes `roblox-rojo-headless-build-test` for linting, unit-testing and building a Roblox place from Luau with Rojo and Lune, including a round-trip check of 3D Instances in the built place, `godot-headless-3d-render-export` for software-rendered Godot 4 frames, golden-image diffs and Web exports on a machine without a GPU, and `threejs-headless-render-test` for three.js scenes and glTF assets rendered in headless Chromium on SwiftShader (WebGL2 or WebGPU) with a golden-image diff. All three say what a headless run does not prove: engine physics, players and networking, real-GPU rendering and performance still need a playtest on the target platform. They complement the Design plugin's Roblox 3D skills, which cover art direction, visual gates and play passes.
 
 ## Public Skills plugin
 

@@ -26,6 +26,12 @@ For persona-based testing, select lenses from the product's actual audience and 
 
 Do not submit live forms, make purchases, alter settings, or publish content without task authorization. Use local fixtures for destructive or externally visible states. Never infer delivery from a submit button, a public release from a marketing page, or privacy compliance from the absence of an obvious analytics script.
 
+## Check the intended feeling and the text load
+
+If the brief names the feeling a key moment should leave (fear, relief, delight, calm), check whether the rendered moment delivers it and record what carries it: pacing, sound, light, wording or a reveal. A moment that is clear but flat is a finding when the brief asks for a feeling; classify it as a hypothesis unless a human session or a stated test supports it. If the brief names no feeling, ask for one rather than invent it.
+
+Count the on-screen words on each screen or state you inspect. Flag paragraphs of instructions where an icon, a visual cue or learning by doing would carry the same meaning, and prefer cutting words to patching long copy for wrapping and scaling. Keep accessibility labels, captions and legally required text.
+
 ## Use evidence suited to each medium
 
 For each relevant journey, identify the visual, audio and synchronized feedback
