@@ -1,6 +1,6 @@
 # Foculoom AI Artifacts
 
-**Last reviewed: 2026-11-26 (America/Los_Angeles).** The next monthly upstream review is due 2026-12-07; see [upstream maintenance](docs/skill-delivery/upstream-maintenance.md). This catalog review added first-party skills for human-voice copy, visual sign-off, vision second opinions, usefulness review, exact-SHA owner approval, and audio PR proof of work. They are unreleased source: the published `v0.5.0` tag and existing consumer pins are unchanged.
+**Last reviewed: 2026-11-30 (America/Los_Angeles).** The next monthly upstream review is due 2026-12-07; see [upstream maintenance](docs/skill-delivery/upstream-maintenance.md). This catalog review added first-party skills for human-voice copy, visual sign-off, vision second opinions, usefulness review, exact-SHA owner approval, and audio PR proof of work. They are unreleased source: the published `v0.5.0` tag and existing consumer pins are unchanged.
 
 For the latest cross-session checkpoint, read [HANDOFF.md](HANDOFF.md) before dated historical notes.
 

@@ -59,7 +59,7 @@ function* walk(p) {
   const rel = '/' + relative(root, full) + (st.isDirectory() ? '/' : '');
   if (SKIP.some((s) => rel.includes(s))) return;
   if (st.isDirectory()) { for (const n of readdirSync(full).sort()) yield* walk(join(p, n)); return; }
-  if (EXT.has(extname(full)) && !/package(-lock)?\.json$|voicelint\.config\.json$|voicelint\.mjs$|wrangler|site-standards|architecture|\.generated\./.test(full)) yield relative(root, full);
+  if (EXT.has(extname(full)) && !/package(-lock)?\.json$|voicelint\.config\.json$|(^|[\\/])voicelint\.mjs$|wrangler|site-standards|architecture|\.generated\./.test(full)) yield relative(root, full);
 }
 
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;|&rsquo;|&lsquo;/g, "'").replace(/&mdash;/g, '—').replace(/&ndash;/g, '–').replace(/&nbsp;|&middot;/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
@@ -167,7 +167,8 @@ for (const inc of config.include || ['.']) for (const f of walk(inc)) {
 }
 if (flag('--json')) console.log(JSON.stringify({ files, flags: results, allowed: totals.allowed }, null, 2));
 else {
+  const configLabel = relative(root, configPath).replaceAll('\\', '/') || 'voicelint.config.json';
   for (const r of results) console.log(`${r.file}:${r.line}  [${r.rule}]  ${r.why}\n    ${r.text}`);
-  console.log(`voicelint: ${files} files, ${results.length} flag(s)${totals.allowed ? `, ${totals.allowed} allowlisted (with reasons in voicelint.config.json)` : ''}`);
+  console.log(`voicelint: ${files} files, ${results.length} flag(s)${totals.allowed ? `, ${totals.allowed} allowlisted (with reasons in ${configLabel})` : ''}`);
 }
 process.exit(results.length ? 1 : 0);

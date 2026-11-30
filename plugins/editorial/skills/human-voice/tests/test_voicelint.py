@@ -121,6 +121,41 @@ class VoiceLintTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout)
         self.assertEqual(data["flags"], [])
 
+    def test_prefix_voicelint_is_scanned(self):
+        # L1: names that merely end in voicelint.mjs must still be linted.
+        (self.work / "prefix-voicelint.mjs").write_text(
+            'export const pitch = "Unlock a seamless way to elevate this page";\n',
+            encoding="utf-8",
+        )
+        proc, data = self.lint("clean.html")
+        self.assertEqual(proc.returncode, 1, proc.stdout)
+        flagged = {item["file"] for item in data["flags"]}
+        self.assertIn("prefix-voicelint.mjs", flagged)
+
+    def test_non_json_summary_names_scripts_config(self):
+        # L3: the human summary must name scripts/voicelint.config.json when
+        # that is the file that was actually resolved.
+        self.place("stock.html")
+        (self.work / "scripts").mkdir()
+        (self.work / "scripts" / "voicelint.config.json").write_text(json.dumps({
+            "include": ["."],
+            "allow": [{
+                "file": "stock.html",
+                "contains": "Unlock a seamless way",
+                "reason": "synthetic allowlist coverage",
+            }],
+        }), encoding="utf-8")
+        proc = subprocess.run(
+            [NODE, str(SCRIPT)],
+            cwd=str(self.work),
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("scripts/voicelint.config.json", proc.stdout)
+        # The allowlist clause should not name a root file that was not used.
+        self.assertNotRegex(proc.stdout, r"reasons in (?<!scripts/)voicelint\.config\.json")
+
 
 if __name__ == "__main__":
     unittest.main()
