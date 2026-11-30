@@ -9,6 +9,14 @@ checked but not edited, because they are pinned to upstream. The published
 `v0.5.0` tag and existing consumer pins are unchanged. The next monthly upstream
 review remains 2026-12-07.
 
+## Unreleased — voicelint follow-ups 2026-11-30
+
+- Editorial `human-voice`: the vendored-script skip now matches only a path whose
+  final segment is `voicelint.mjs` (so `prefix-voicelint.mjs` is still scanned);
+  the non-JSON summary names the config file that was actually resolved; the
+  README last-reviewed date matches this changelog (2026-11-30). Each change has
+  a test that fails if that fix is reverted.
+
 ## Unreleased — weekly sync 2026-11-30
 
 - Gamedev: add `threejs-headless-render-test` (three.js scenes and glTF assets in
