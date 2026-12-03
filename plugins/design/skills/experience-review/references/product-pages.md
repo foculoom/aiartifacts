@@ -50,6 +50,23 @@ asset or carry forward automatically. Follow the
 [production acceptance record](production-acceptance.md); this review does
 not authorize production, change partner terms, or override stricter rules.
 
+## One link per shopping destination
+
+When a card has one retailer destination, link the product name in its semantic
+heading instead of repeating the same offer in a bottom button. Style the title
+as an obvious link with a readable focus state and touch target. Keep a short,
+visible retailer and relationship label in or immediately adjacent to that same
+action, such as “Retailer · paid link” on a sponsored offer. The heading link
+should give the product and destination enough context in its accessible name.
+
+Never hide the relationship in hover, color, or an accessible name alone. Keep
+distinct actions such as an editorial review and a purchase, or genuinely
+different retailers, separate and clearly labeled. Preserve an applicable
+shared disclosure and any short local labels a shopper needs at direct entry.
+Verify render, focus order, tap target, and unchanged exact destination at
+phone and desktop widths; each one-offer card should have one keyboard stop
+for that destination, including without JavaScript.
+
 ## Affiliate disclosures without repetition
 
 Verify the current program terms and applicable disclosure guidance before
