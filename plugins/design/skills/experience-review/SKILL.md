@@ -7,6 +7,41 @@ description: Review a rendered website or interface against its product and iden
 
 Inspect the actual experience before judging it. Establish the audience, intended action, approved identity, release status, requested scope, and source revision. Record the skill revision and brief revision, using unknown when unavailable. A screenshot supports visual observations; it does not prove links, keyboard behavior, delivery, or responsiveness.
 
+## Route material site updates automatically
+
+When reviewing or preparing a local release candidate for a new niche site or
+a material change to its theme, palette, illustrations, or layout, run the
+[offline visual router](scripts/route_visual_review.py) from the existing local
+check or handoff. It uses the exact baseline and candidate revisions; it never
+renders, calls a model, spends, or deploys. For example:
+
+```sh
+python /path/to/experience-review/scripts/route_visual_review.py \
+  --repo . --base BASE_SHA --head CANDIDATE_SHA --route / --route /compare/
+```
+
+Use the changed customer-facing paths, without credentials or tokens. The
+router lists planned route/width pairs (default 390px and 1280px). Add
+in-page anchors, dialogs, and other states as capture steps in the same
+review record; URL fragments are deliberately not router inputs. Use `--new-site` when there is no comparable baseline;
+a missing prior render is not a failed or fictitious comparison.
+Use `--material-visual-change` when a confirmed change is hidden in a component,
+data, or design input. A `triage` result means inspect uncertain impact and
+record the disposition; `not_triggered` means no signal found, not visual
+acceptance. A consumer opts in by adding this call to its existing local
+checks; the toolkit does not change its CI, pins, or release authority.
+
+For `compare`, use the existing render path to capture the paired exact builds
+at the same routes, widths, states, and renderer settings. Record any unavailable
+comparison explicitly. Submit paired captures to the existing
+[Vision Second Opinion](../vision-second-opinion/SKILL.md) lane with its fixed
+rubric and an authorized independent vision reviewer. Measure contrast
+separately. Exercise the relevant traveler or shopper path separately, such as
+direct entry → compare → offer/disclosure or book/action, without purchasing or
+sending a live form. Record which checks ran and which remain unverified in the
+current acceptance record. This routing does not invent a new manual approval
+or waive an existing one.
+
 ## Inspect the relevant journey
 
 Use the available browser or rendering tools and follow navigation and direct-entry paths. Select only relevant references:

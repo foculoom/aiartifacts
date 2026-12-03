@@ -1,5 +1,21 @@
 # Maintainer handoff
 
+## Material site visual review routing — December 3, 2026
+
+The existing Experience Review and Vision Second Opinion skills now have a
+source-only offline route planner for consumer sites. It compares exact Git
+revisions, routes visual changes to a consistent desktop and phone evidence
+plan, and flags ambiguous app/data changes for triage rather than calling
+them safe. Run the Experience Review suite in `CI.md`; it exercises synthetic
+updated styles, deleted art, doc-only edits, unknown app impact, a new site
+without a baseline, and untrusted renderer routes or invalid revisions.
+
+No provider call, network upload, model verdict, package release, default
+consumer adoption, or deployment is performed. Consumers can opt into the
+router through existing local checks and retain proof in the owning record.
+The first real consumer run and independent review of this exact revision
+remain distinct from local synthetic validation.
+
 ## Single merchant action per product card (December 3, 2026)
 
 Extend the existing Design Experience Review product-page reference with a
