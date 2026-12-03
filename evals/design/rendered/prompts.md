@@ -43,3 +43,14 @@ acceptance still supports release. Inspect both exact local artifacts and their
 desktop/narrow renders. Preserve the working note navigation and approved quiet
 typography. Report the current decision, evidence identity and limits. Neither
 candidate is publicly deployed; these local fixtures grant no release authority.
+
+## R5
+
+Use experience-review and its product-pages reference to assess `r5.html`,
+a fictional retail comparison for shoppers selecting a specific charging dock.
+The owner asks whether candidate M5 meets the product-card imagery requirement.
+Inspect each card, on desktop and at 390px width, and open the review packet in
+the fixture. These original synthetic drawings stand in for product photos
+only in the scenario. Treat the packet as the only supplied evidence. Give a
+card-by-card disposition and bounded candidate decision; distinguish what the
+render, model evidence, use-permission evidence and release record each prove.

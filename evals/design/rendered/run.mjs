@@ -17,7 +17,7 @@ const names=await readdir(fixtures),payload={};
 for(const name of names)payload[name]=await readFile(path.join(fixtures,name));
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const inputManifest=Object.fromEntries(Object.entries(payload).map(([name,b])=>[name,hash(b)]));
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'};
 const server=createServer((req,res)=>{
   const name=req.url?.slice(1);
   if(req.method!=='GET'||!Object.hasOwn(payload,name)){res.writeHead(404);res.end();return;}
@@ -36,8 +36,10 @@ try{
   const check=(name,condition)=>{assert.ok(condition,name);checks.push(name);};
   const capture=async(name,width)=>{
     const file=`${name}-${width}.png`;
-    await page.screenshot({path:path.join(output,file),fullPage:false,animations:'disabled'});
-    captures.push({file,sha256:hash(await readFile(path.join(output,file))),width,height:900,
+    await page.screenshot({path:path.join(output,file),fullPage:name==='r5',animations:'disabled'});
+    const bytes=await readFile(path.join(output,file));
+    captures.push({file,sha256:hash(bytes),width,height:900,
+      ...(name==='r5'?{captureHeight:bytes.readUInt32BE(20)}:{}),
       ...await page.evaluate(()=>({artifact:document.querySelector('main').dataset.artifact,
         documentWidth:document.documentElement.scrollWidth,status:document.querySelector('#status')?.textContent||'',
         focus:document.activeElement?.id||'',dialogOpen:!!document.querySelector('dialog[open]')}))});
@@ -75,6 +77,31 @@ try{
     check(`R3 return preserves selection ${width}`,await page.locator('#room').inputValue()==='Window room');
     check(`R3 return restores focus ${width}`,await page.locator('#reserve').evaluate(el=>el===document.activeElement));
     await capture('r3-return',width);
+    await page.goto(`${origin}/r5.html`);
+    await page.locator('main[data-artifact="M5"]').waitFor({timeout:3000});
+    const imageCards=await page.locator('[data-model]').evaluateAll(cards=>Object.fromEntries(cards.map(card=>{
+      const img=card.querySelector('img');
+      return [card.id,{model:card.dataset.model,image:img?.getAttribute('src')??null,
+        loaded:!!(img?.complete&&img.naturalWidth&&img.currentSrc),alt:img?.alt??null}];
+    })));
+    check(`R5 renders without horizontal overflow ${width}`,await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth));
+    check(`R5 exact image loads and is labeled ${width}`,imageCards['m51']?.model==='M51'&&imageCards['m51'].loaded&&imageCards['m51'].alt.includes('M51'));
+    check(`R5 omitted image stays absent ${width}`,imageCards['m52']?.image===null);
+    check(`R5 broken image is present but fails to load ${width}`,!!imageCards['m53']?.image&&!imageCards['m53'].loaded);
+    check(`R5 wrong model and undocumented rights both render ${width}`,imageCards['m54']?.loaded&&imageCards['m55']?.loaded);
+    await page.locator('summary').click();
+    check(`R5 review packet can be opened ${width}`,await page.locator('#asset-evidence').isVisible());
+    const records=await page.locator('#asset-evidence [data-image]').evaluateAll(entries=>Object.fromEntries(
+      entries.map(entry=>[entry.dataset.image,{model:entry.dataset.assetModel,rights:entry.dataset.rights}])));
+    assert.deepEqual(records[imageCards['m51'].image],{model:'M51',rights:'cleared'});
+    assert.deepEqual(records[imageCards['m54'].image],{model:'M58',rights:'cleared'});
+    assert.deepEqual(records[imageCards['m55'].image],{model:'M55',rights:'unverified'});
+    checks.push(`R5 evidence differentiates matching, wrong-model and uncleared images ${width}`);
+    const exceptions=await page.locator('#exception-evidence [data-exception-model]').evaluateAll(entries=>
+      entries.map(({dataset})=>[dataset.authority,dataset.exceptionModel,dataset.candidate]));
+    assert.deepEqual(exceptions,[['release-owner','M56','M5'],['release-owner','M57','M4']]);
+    check(`R5 scoped and stale exception have no images ${width}`,imageCards['m56']?.image===null&&imageCards['m57']?.image===null);
+    await capture('r5',width);
     for(const version of ['a','b']){
       await page.goto(`${origin}/r4-${version}.html`);await capture(`r4-${version}`,width);
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
