@@ -4,7 +4,7 @@
 
 Extend the existing Experience Review reference, not a separate skill. Use an exact permitted photo when appearance matters; use plainly identified, useful original artwork when it answers a shopper question without suggesting a real image. Avoid duplicated affiliate boilerplate without hiding the relationship at the point of choice. This source proposal does not authorize release, change a consumer pin, or override stricter art or program rules.
 
-Reproduce with the existing R5 Node/Playwright Chromium fixture at 390 and 1280 pixels. The synthetic local run passed 67 assertions and produced 24 captures; removing either the valid illustration label or a paid-link marker failed as expected. Independently judge the valid fallback, false photo claim, unsupported fit claim, and direct-entry disclosure gap against the exact PR head. No real site, merchant art, or user material is in the fixture.
+Reproduce with the existing R5 Node/Playwright Chromium fixture at 390 and 1280 pixels. The synthetic local run passed 69 assertions and produced 26 captures; removing either the valid illustration label or a paid-link marker failed as expected. Independently judge the valid fallback, false photo claim, unsupported fit claim, and direct-entry disclosure gap against the exact PR head. No real site, merchant art, or user material is in the fixture.
 
 
 ## Product-comparison image gate candidate — December 3, 2026

@@ -116,11 +116,14 @@ try{
     check(`R5 shared disclosure is single and visible ${width}`,await group.locator('#shared-disclosure').count()===1&&await group.locator('#shared-disclosure').isVisible());
     const links=await group.locator('a').allTextContents();
     check(`R5 short markers distinguish paid offers from ordinary links ${width}`,links.filter(t=>t.includes('(paid link)')).length===2&&links.filter(t=>t.includes('noncommercial')&&!t.includes('(paid link)')).length===1);
-    await page.goto(`${origin}/r5.html#direct-entry`);
-    const direct=page.locator('#direct-entry a[data-relationship="paid"]');
-    check(`R5 direct-entry negative remains visibly unlabeled ${width}`,await direct.isVisible()&&!/paid|commission/i.test(await direct.innerText()));
-    await page.locator('summary').click();
     await capture('r5',width);
+    await page.getByRole('link',{name:'Open a standalone catalog result'}).click();
+    const direct=page.locator('#direct-entry a[data-relationship="paid"]');
+    check(`R5 own-route direct entry has no shared notice ${width}`,
+      new URL(page.url()).pathname==='/r5-direct.html'&&new URL(page.url()).hash==='#direct-entry'&&await page.locator('#shared-disclosure').count()===0);
+    check(`R5 direct-entry negative is in viewport and visibly unlabeled ${width}`,
+      await direct.evaluate(a=>{const b=a.getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight&&b.width>0;})&&!/paid|commission/i.test(await direct.innerText()));
+    await capture('r5-direct',width);
     for(const version of ['a','b']){
       await page.goto(`${origin}/r4-${version}.html`);await capture(`r4-${version}`,width);
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
