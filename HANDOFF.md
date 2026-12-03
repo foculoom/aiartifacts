@@ -1,5 +1,25 @@
 # Maintainer handoff
 
+## First-visit storefront review — December 3, 2026
+
+Source-only candidate from clean main `6ede65e81709e50f9af4be44b89a7ea20fff3b33`.
+The [product-page reference](plugins/design/skills/experience-review/references/product-pages.md#first-visit-to-a-direct-storefront)
+separates collection discovery from product detail and checks actual variant
+availability before proposing a storefront release. This extends the existing
+review skill under the [toolkit acceptance contract](docs/PRD.md#observable-acceptance);
+no new plugin, approvals, paid service, or consumer changes.
+
+Run the existing local rendered evaluation per
+[its README](evals/design/rendered/README.md). Fictional R6 covers unexplained
+revision copy, an available versus sold-out variant, and direct access to
+decoration details. The full Chromium run passed 79 assertions and saved 32
+captures; catalog validation passed for 9 plugins and 53 skills. The fixture
+has no checkout; do not call it Shopify, commerce or real-customer evidence.
+Retain the independent judgment and exact-head review in the focused PR.
+Maintainer review and required checks precede source integration. Release,
+consumer adoption, and production effectiveness remain separate, unverified
+milestones.
+
 ## Material site visual review routing — December 3, 2026
 
 The existing Experience Review and Vision Second Opinion skills now have a

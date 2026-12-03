@@ -1,9 +1,9 @@
 # Local rendered Design evaluations
 
-Five original fictional cases exercise actual rendered evidence: stateful
+Six original fictional cases exercise actual rendered evidence: stateful
 actions (R1), production-target judgment (R2), preservation of an intentionally
 plain working interface (R3), stale acceptance across two artifacts (R4), and
-product-card imagery and release evidence (R5).
+product-card imagery and release evidence (R5), and first-visit storefront versus product detail (R6).
 No product/customer data, copied reference art, external fonts, analytics or
 network service is used. The HTML/CSS/JavaScript/SVG is original and covered by this
 repository's Apache-2.0 license. These interfaces are evaluation material, not
