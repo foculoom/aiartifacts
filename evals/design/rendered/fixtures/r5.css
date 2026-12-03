@@ -10,3 +10,7 @@ img { display: block; width: 100%; aspect-ratio: 16 / 5; object-fit: contain; ma
 .packet { margin-top: 1rem; }
 summary { font-weight: bold; cursor: pointer; }
 @media (max-width: 40rem) { .comparison { grid-template-columns: 1fr; } }
+
+figure { margin: .4rem 0 .75rem; }
+figcaption { color: #285650; font-size: .9375rem; }
+a { color: #164d6a; }

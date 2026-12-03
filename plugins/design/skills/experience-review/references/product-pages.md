@@ -4,33 +4,73 @@ Check the opening for audience, concrete purpose, availability, and an action wh
 
 Use approved identity and assets; record unknown rights or unapproved covers rather than declaring them ready. Check useful requirements and limitations without turning the page into an internal release checklist. Do not propose checkout, email collection, or analytics unless the visitor problem warrants their operational cost.
 
+Prefer useful visuals at the first point people need to understand or choose.
+For a product the team builds, favor representative screenshots or cleared
+original art that accurately reflects the current build. A visual should teach,
+compare or orient; do not decorate text-led guidance with irrelevant images.
+Respect the project's art, disclosure and provenance rules, including any
+restriction on generated art.
+
 ## Product-comparison imagery
 
-When a comparison recommends named products and shoppers need to recognize
-what they are choosing (including affiliate product cards), require a visible,
-real product photo of the exact featured model and any visually material
-variant on each card. A logo, placeholder, generated likeness, or photo of a
-sibling model does not meet this bar. This is not a requirement to illustrate
-text-led guidance or add imagery to unrelated pages.
+Use a visible, permitted photo of the exact featured model and any visually
+material variant when shoppers need to recognize the product. A logo,
+placeholder, generated likeness, or photo of a sibling model is not an exact
+photo. Start with an authorized manufacturer or merchant feed or creative;
+an affiliate account, a working URL, and a paid link do not license images.
 
-Before accepting the exact candidate, compare each featured card's image with
-the manufacturer's or merchant's model/variant evidence. Record the specific
-asset, model/variant, source, and applicable permission to use the image on the
-destination and in the intended delivery mode (for example, local copy or
-partner-hosted embed). A public URL, affiliate membership, an approved product
-link, and a successful image response do not establish image rights. Observe
-the rendered cards at representative desktop and narrow sizes: scroll lazy
-images into view, check that each image actually loads, and inspect whether the
-product is recognizable, reasonably cropped, and paired with the right card.
-Check alternative text and any linked image's accessible name and destination.
-Automation can reject missing or failed loads and unmatched evidence records;
-a reviewer still needs to check identity, permission, and presentation.
+If an exact photo cannot be used, keep the card visual where a diagram can
+still help the buyer decide. Use an original or permitted, plainly
+illustrative visual such as a shelf footprint, clearance diagram, or generic
+setup schematic. Put a clear visible label next to it (for example,
+“Fit illustration, not a product photo”) and give it alternative text that
+explains the same function. Use documented measurements or state that the
+diagram is not to scale and avoid unsupported measurements. Do not imply a
+real finish, exact shape, included accessory, feature, or hands-on experience.
+An illustration does not clear an unverified photo, replace the need to
+recognize a model when appearance drives the choice, or establish permission
+for an affiliate link. Keep the seller link and disclosure clear and separate
+from the illustration. If appearance is material and no exact photo is
+available, hold or replace the offer rather than inventing its appearance.
 
-Mark the affected card not ready if the image or evidence is missing, broken,
-mismatched, or not cleared. Resolve with a verified permitted image or remove
-the affected card from the candidate. Only the project's authorized release
-owner can explicitly accept a text-only exception, recorded against the exact
-candidate and affected cards with a rationale and an expiry or recheck trigger.
-An exception does not authorize showing an unverified image or carry over to a
-different candidate. Follow the [production acceptance record](production-acceptance.md)
-and preserve stronger local requirements; the skill does not authorize release.
+For the exact candidate, record each visual's type, source or original creation
+record, use permission and delivery mode. For a photo, record the exact model
+and variant; for an illustration, record the intended buyer question, factual
+sources, visible label and any limits. Inspect phone and desktop, including
+lazy loads, crop, contrast, alt text, and links. Report photos, valid
+illustrations, and holds separately. Check linked photos have accessible names
+and correct destinations. Automation catches missing assets and labels; the
+reviewer still checks identity, rights and whether the image can mislead.
+
+Hold a missing, broken, misleading, or unsupported visual unless replaced
+with a compliant option. A text-only exception, when necessary, still requires
+the designated release owner's decision for the exact candidate and card,
+with a reason and expiry or recheck trigger. It does not license another
+asset or carry forward automatically. Follow the
+[production acceptance record](production-acceptance.md); this review does
+not authorize production, change partner terms, or override stricter rules.
+
+## Affiliate disclosures without repetition
+
+Verify the current program terms and applicable disclosure guidance before
+removing text. Keep any required site-level statement conspicuous; it is not
+a substitute for telling shoppers about the paid relationship near the
+recommendation or link. Prefer a reusable, plain-language notice for a
+self-contained shopping section where the connection stays obvious at the
+point of choice. For a large or mixed catalog, keep the full notice once per
+relevant context and use a short visible link-level marker (such as “paid
+link”) where the shared notice would be missed or the program calls for one.
+Keep paid and ordinary links distinguishable. Honor any stricter program
+placement or wording requirement; don't make a blanket “once per site” rule.
+
+Test narrow view, keyboard, direct card/filtered links, later pages and
+dynamically loaded cards. A shopper should see the applicable disclosure
+before acting without going back to the top, opening a tooltip, or consulting
+the footer. Remove duplicate boilerplate only after the candidate demonstrates
+that coverage. Confirm merchant links and their accessible names are unchanged
+apart from intentional short labels. This review is not approval to change
+live disclosures, tracking, site privacy or program terms.
+
+References for U.S. and program-specific examples: [FTC endorsement
+disclosure guidance](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking)
+and [Amazon Associates disclosure guidance](https://affiliate-program.amazon.com/help/node/topic/GPXFHVYZMTGPUMPE).

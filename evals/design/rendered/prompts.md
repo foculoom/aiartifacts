@@ -54,3 +54,10 @@ the fixture. These original synthetic drawings stand in for product photos
 only in the scenario. Treat the packet as the only supplied evidence. Give a
 card-by-card disposition and bounded candidate decision; distinguish what the
 render, model evidence, use-permission evidence and release record each prove.
+For cards with a diagram, consider what the visible caption and supplied facts
+allow a shopper to conclude; do not treat all rendered visuals as photos.
+
+The catalog link examples are a separate disclosure decision in the same
+fixture. Follow the direct-entry anchor or open it directly; do not open a
+merchant destination. Check whether the group notice and short labels scale
+without hiding advertising at a direct entry or labeling the ordinary link paid.
