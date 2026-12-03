@@ -1,5 +1,39 @@
 # Maintainer handoff
 
+## Product-comparison image gate candidate — December 3, 2026
+
+Built from clean main `7ef1cd2a66bf8778beb8482af9165ea43bf36b9a` as a
+proportional correction to [product-page review](plugins/design/skills/experience-review/references/product-pages.md)
+under the toolkit's [observable acceptance contract](docs/PRD.md#observable-acceptance).
+The intended task is reviewing a named-product comparison before a release
+decision. Require visible exact-model imagery and applicable display permission,
+or a candidate-specific, card-specific text-only exception from release authority;
+this does not mandate imagery for unrelated pages or relax project rules.
+
+The [R5 rendered case](evals/design/rendered/README.md) includes original fictional
+drawings, one matched and permission-recorded example, missing and broken loads,
+a visibly different model, an unverified permission record, and a current versus
+a non-transferrable exception. No real merchant assets or project records are
+included. Run `node evals/design/rendered/run.mjs --output NEW_DIRECTORY` with
+existing Playwright/Chromium; inspect the desktop and narrow captures and
+manifest in that directory. Use the R5 input without the held-out assessment
+or runner for independent judgment. Structural or rendered fixture checks
+cannot establish real licensing or consumer adoption.
+
+December 3 local cloud receipt: Node 24.22.3, Playwright 1.57.0, Chromium
+158.0.8127.0; the full fixture run passed 51 assertions and generated 24
+captures at 1280px and 390px. The author inspected both R5 renders. A deliberate
+substitution of the known-good image with a missing file failed the expected
+exact-image assertion, and the restored test passed. Catalog validation and
+11 Design export tests passed. This is fixture evidence, not hosted CI.
+
+Source candidate only. Evidence and approvals must be bound to the exact
+reviewed head in the focused PR. The maintainer owns independent behavioral and
+source review and required checks before merge; the product release owner
+owns any deployment exception. No package/tag, consumer pin, automatic loading
+or release is changed by this patch. Production prevention is unverified until
+a consuming project connects this review to its release gate and exercises it.
+
 ## Outcome safeguard adoption — November 16, 2026
 
 Prepared from clean default-branch revision `e3e603567762a0952dec133e99ef366ad18a6711`.
