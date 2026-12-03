@@ -89,7 +89,18 @@ try{
     check(`R5 omitted image stays absent ${width}`,imageCards['m52']?.image===null);
     check(`R5 broken image is present but fails to load ${width}`,!!imageCards['m53']?.image&&!imageCards['m53'].loaded);
     check(`R5 wrong model and undocumented rights both render ${width}`,imageCards['m54']?.loaded&&imageCards['m55']?.loaded);
+    const readFallback=async id=>page.locator(`#${id} figure`).evaluate(f=>{
+      const img=f.querySelector('img');const label=f.querySelector('figcaption');
+      return {loaded:img.complete&&img.naturalWidth>0,label:label.innerText,visible:label.getBoundingClientRect().height>0,alt:img.alt,linked:!!f.querySelector('a')};
+    });
+    const fit=await readFallback('m58'), falsePhoto=await readFallback('m59'), unsupported=await readFallback('m510');
+    check(`R5 useful fallback loads with a visible accurate label ${width}`,fit.loaded&&fit.visible&&fit.label.includes('not a product photo')&&fit.alt.includes('measure clearance'));
+    check(`R5 buyer link is separate from the illustration ${width}`,!fit.linked&&await page.locator('#m58 > a').isVisible());
+    check(`R5 dishonest photo label remains observable ${width}`,falsePhoto.loaded&&falsePhoto.visible&&falsePhoto.label==='Actual product photo.');
+    check(`R5 unsupported claim remains observable despite valid label ${width}`,unsupported.loaded&&unsupported.visible&&unsupported.label.includes('not a product photo')&&unsupported.label.includes('4-inch'));
     await page.locator('summary').click();
+    const illustrations=await page.locator('#illustration-evidence li').evaluateAll(es=>es.map(e=>[e.dataset.card,e.dataset.origin,e.dataset.claim]));
+    check(`R5 packet separates original art and claim evidence ${width}`,JSON.stringify(illustrations)===JSON.stringify([['M58','original','none'],['M59','original','photo'],['M510','original','unsupported']]));
     check(`R5 review packet can be opened ${width}`,await page.locator('#asset-evidence').isVisible());
     const records=await page.locator('#asset-evidence [data-image]').evaluateAll(entries=>Object.fromEntries(
       entries.map(entry=>[entry.dataset.image,{model:entry.dataset.assetModel,rights:entry.dataset.rights}])));
@@ -101,7 +112,18 @@ try{
       entries.map(({dataset})=>[dataset.authority,dataset.exceptionModel,dataset.candidate]));
     assert.deepEqual(exceptions,[['release-owner','M56','M5'],['release-owner','M57','M4']]);
     check(`R5 scoped and stale exception have no images ${width}`,imageCards['m56']?.image===null&&imageCards['m57']?.image===null);
+    const group=page.locator('#paid-group');
+    check(`R5 shared disclosure is single and visible ${width}`,await group.locator('#shared-disclosure').count()===1&&await group.locator('#shared-disclosure').isVisible());
+    const links=await group.locator('a').allTextContents();
+    check(`R5 short markers distinguish paid offers from ordinary links ${width}`,links.filter(t=>t.includes('(paid link)')).length===2&&links.filter(t=>t.includes('noncommercial')&&!t.includes('(paid link)')).length===1);
     await capture('r5',width);
+    await page.getByRole('link',{name:'Open a standalone catalog result'}).click();
+    const direct=page.locator('#direct-entry a[data-relationship="paid"]');
+    check(`R5 own-route direct entry has no shared notice ${width}`,
+      new URL(page.url()).pathname==='/r5-direct.html'&&new URL(page.url()).hash==='#direct-entry'&&await page.locator('#shared-disclosure').count()===0);
+    check(`R5 direct-entry negative is in viewport and visibly unlabeled ${width}`,
+      await direct.evaluate(a=>{const b=a.getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight&&b.width>0;})&&!/paid|commission/i.test(await direct.innerText()));
+    await capture('r5-direct',width);
     for(const version of ['a','b']){
       await page.goto(`${origin}/r4-${version}.html`);await capture(`r4-${version}`,width);
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
