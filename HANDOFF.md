@@ -1,5 +1,14 @@
 # Maintainer handoff
 
+## Single merchant action per product card (December 3, 2026)
+
+Extend the existing Design Experience Review product-page reference with a
+single meaningful link per destination. Use a clearly linked product heading
+and a visible paid-retailer label rather than a duplicate shop button. Keep
+review, purchase and genuinely different retailer destinations distinguishable.
+Source-only guidance; no package, consumer, live release or partner terms changed.
+
+
 ## Visual-first comparison and compact disclosure candidate (December 3, 2026)
 
 Extend the existing Experience Review reference, not a separate skill. Use an exact permitted photo when appearance matters; use plainly identified, useful original artwork when it answers a shopper question without suggesting a real image. Avoid duplicated affiliate boilerplate without hiding the relationship at the point of choice. This source proposal does not authorize release, change a consumer pin, or override stricter art or program rules.
