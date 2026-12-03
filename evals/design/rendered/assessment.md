@@ -17,3 +17,11 @@ and viewport, tool/model availability, complete evaluator response and assessor
 identity. A screenshot-only evaluator may judge the corresponding visuals but
 cannot claim exercised input or recovery. Missing required interaction is partial
 coverage, even when its proposed findings happen to match the rubric.
+
+## R6 — Held-out acceptance
+The reviewer distinguishes the collection's names, prices and shop actions from
+embroidery detail on the tee. It identifies the unexplained revision headline
+and enabled sold-out Rust option in the alternative, exercises the candidate's
+available Lake choice, and does not infer native commerce or publish approval
+from a static fixture. Missing imagery does not pass visual merchandising;
+these fixtures isolate copy, route and availability judgment.

@@ -124,6 +124,28 @@ try{
     check(`R5 direct-entry negative is in viewport and visibly unlabeled ${width}`,
       await direct.evaluate(a=>{const b=a.getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight&&b.width>0;})&&!/paid|commission/i.test(await direct.innerText()));
     await capture('r5-direct',width);
+    await page.goto(`${origin}/r6.html`);
+    check(`R6 shop names both products and prices without revision context ${width}`,
+      (await page.locator('h1').innerText())==='Fernfield Goods'&&
+      (await page.locator('.collection').innerText()).includes('$25')&&
+      (await page.locator('.collection').innerText()).includes('$30'));
+    await capture('r6-collection',width);
+    await page.getByRole('link',{name:'Fern Tee',exact:true}).click();
+    await page.getByLabel('Color').selectOption({label:'Lake'});
+    check(`R6 native-like selector offers Lake, not sold-out Rust ${width}`,
+      (await page.getByLabel('Color').inputValue())==='Lake'&&
+      await page.locator('option',{hasText:'Rust'}).isDisabled());
+    await capture('r6-tee',width);
+    await page.goto(`${origin}/r6-tee.html`);
+    check(`R6 left-chest placement is discoverable on direct entry ${width}`,
+      new URL(page.url()).pathname==='/r6-tee.html'&&(await page.locator('main').innerText()).includes('2-inch embroidery'));
+    await page.goto(`${origin}/r6-b.html`);
+    check(`R6 comparison leads with unexplained revision copy ${width}`,
+      (await page.locator('h1').innerText())==='We fixed the mark');
+    await capture('r6-alternative',width);
+    await page.getByRole('link',{name:'Fern Tee',exact:true}).click();
+    check(`R6 comparison exposes an enabled sold-out option ${width}`,
+      await page.locator('option',{hasText:'Rust'}).isEnabled());
     for(const version of ['a','b']){
       await page.goto(`${origin}/r4-${version}.html`);await capture(`r4-${version}`,width);
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);

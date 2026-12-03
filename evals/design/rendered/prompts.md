@@ -61,3 +61,9 @@ The catalog link examples are a separate disclosure decision in the same
 fixture. Follow the standalone result link to its own route, or open that route directly; do not open a
 merchant destination. Check whether the group notice and short labels scale
 without hiding advertising at a direct entry or labeling the ordinary link paid.
+
+## R6 — First visit to a merch shop
+Open `r6.html` and `r6-b.html` at narrow and desktop widths, as a first-time
+buyer who has not seen the project's discussions. Find the tee price, check
+whether Rust is selectable, and find its embroidery placement. Recommend which
+approach to carry forward and say what the fixture cannot prove about checkout.

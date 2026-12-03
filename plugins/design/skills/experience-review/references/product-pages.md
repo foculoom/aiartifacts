@@ -11,6 +11,28 @@ compare or orient; do not decorate text-led guidance with irrelevant images.
 Respect the project's art, disclosure and provenance rules, including any
 restriction on generated art.
 
+## First visit to a direct storefront
+
+Review the collection and product detail as different jobs. On the collection,
+show what the shop sells and let shoppers recognize, compare, and open items:
+representative images, product names, prices or honest ranges, and options that
+reflect what is available. Put material, fit, measurements, decoration close-ups
+and gallery detail on the product page unless the detail changes a shopper's
+choice between items. A buyer-facing story should explain the goods or the world
+they come from; do not make visitors decode an internal design revision or
+replace the first shopping action with promotion. Label mockups as such where
+shoppers could otherwise mistake them for photographs.
+
+Check a first visit at 390 and 1280 px, then enter the product directly. Open the
+actual product action, change an in-stock variant, confirm its image and price,
+and check that an unavailable variant is not presented as buyable. Distinguish a
+visual mock from a platform-native preview with real catalog state. When only
+staging is authorized, use the store's unpublished theme or equivalent and
+confirm the published theme is still active. Exercise cart and shipping display
+only with an authorized, isolated test path; stop before any order. Mark steps
+not run as unverified. A design edit does not authorize publishing or changes to
+pricing, inventory, shipping, checkout or fulfillment.
+
 ## Product-comparison imagery
 
 Use a visible, permitted photo of the exact featured model and any visually
