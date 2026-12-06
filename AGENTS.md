@@ -172,8 +172,8 @@ Source control rule for all Foculoom and Noraze sites and apps (from the owner):
 
 1. GitHub is the source of truth. Every change to a site or app goes into the matching repo in the foculoom GitHub org (for example foculoom/spoolshore for spoolshore.com).
 2. Before you edit, fetch the latest from that repo. If the live site differs from the repo's default branch, first commit the live files to a branch named importliveYYYYMMDD, then build on that branch.
-3. Work on a short branch name without dashes, never the default branch. Commit with a clear message and open a draft pull request against the default branch. Never force-push.
-4. Never upload or edit files in the Cloudflare dashboard, and never run wrangler deploy or Pages deploys yourself. Deploys happen only from a merged commit, and only after my yes on that exact commit.
+3. Work on a short branch name without dashes, never the default branch. Commit with a clear message and open a draft pull request against the default branch. Say in the pull request description which agent or person owns it. Never force-push.
+4. Never upload or edit files in the Cloudflare dashboard, and never run wrangler deploy or Pages deploys yourself unless you are Release & DevOps. Deploys happen only from a merged commit, only after my yes on that exact commit, and Release & DevOps runs them.
 5. Never commit secrets, API keys, tokens, or affiliate account credentials. Public affiliate links are fine.
-6. Each repo has at most one open pull request. If one is already open, add your work to it if it's yours, or wait until it merges. Open a second one only with my OK.
+6. Each repo has at most one open pull request. If one is already open and its description names you as the owner, add your work to it; otherwise wait until it merges. Open a second one only with my OK.
 7. End each task by giving me the pull request link and the branch name.
