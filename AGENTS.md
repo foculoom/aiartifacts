@@ -165,3 +165,15 @@ Start from the current default branch and record its exact revision and working-
 For material work, update the repository handoff in the same PR with reproducible setup and check commands, exact source and reviewed head, actual test results, artifact inventory, deployed and live revision/time where applicable, missing evidence, remaining gates, and the next action. Keep it usable from a fresh clone: credentials, private captures or data, ignored files, absolute machine paths, browser sessions, and local automations do not travel with Git.
 
 Use a focused branch and PR, independent review of its exact head, and required checks before merge. Identify an agent review as such; obey any stricter reviewer-identity rule. Source merge, built artifact, provider deployment, and live readback are separate states. Follow the owning release runbook with one release owner, verify a fresh artifact and exact live result where applicable, and hold unresolved gates. For reusable lessons from product work, contribute only generic, synthetic examples through a separate reviewed PR. Preserve published tags and explicit consumer pins unless their owners separately review an update.
+
+## Source control rule
+
+Source control rule for all Foculoom and Noraze sites and apps (from the owner):
+
+1. GitHub is the source of truth. Every change to a site or app goes into the matching repo in the foculoom GitHub org (for example foculoom/spoolshore for spoolshore.com).
+2. Before you edit, fetch the latest from that repo. If the live site differs from the repo's default branch, first commit the live files to a branch named import/live-YYYY-MM-DD, then build on that branch.
+3. Work on a branch, never the default branch. Commit with a clear message and open a draft pull request against the default branch. Never force-push.
+4. Never upload or edit files in the Cloudflare dashboard, and never run wrangler deploy or Pages deploys yourself. Deploys happen only from a merged commit, done by Release & DevOps or by me.
+5. Never commit secrets, API keys, tokens, or affiliate account credentials. Public affiliate links are fine.
+6. If another branch or open pull request already touches the same files, base your branch on it and say so in your pull request, so work is never overwritten.
+7. End each task by giving me the pull request link and the branch name.
