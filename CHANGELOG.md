@@ -1,13 +1,48 @@
 # Changelog
 
-## Last reviewed — 2026-11-30 (America/Los_Angeles)
+## Last reviewed — 2026-12-07 (America/Los_Angeles)
 
-Weekly skill sync of foculoom/aiartifacts at `c13da36` against the generic skills
-and review rules used since 2026-11-23. Every cited link in the first-party
-plugins was checked with `curl -sIL`; the vendored `public-skills` copies were
-checked but not edited, because they are pinned to upstream. The published
-`v0.5.0` tag and existing consumer pins are unchanged. The next monthly upstream
-review remains 2026-12-07.
+Weekly skill sync of foculoom/aiartifacts at `2084e83` against the generic skills
+and process rules used since 2026-11-30, combined with the monthly upstream
+review that was due today. 303 cited links in the first-party plugins and docs
+were fetched with `curl -sL` (GET, redirects followed); see the entry below for the ones that did not
+return 200. The published `v0.5.0` tag and existing consumer pins are unchanged.
+The next monthly upstream review is 2027-01-04.
+
+## Unreleased — weekly sync 2026-12-07
+
+- Release: add `release-gates`, a generic process for agent-prepared PRs with one
+  approving owner: commit-author and single-owner PR checks before the first
+  push; every gate on one frozen SHA at the same time; the fix round opens at the
+  first High or Medium or after a fixed wait; one fix round, then all gates re-run
+  once in parallel; a read-only live check (including out-of-band uploads) before
+  an owner request; deadline-bound work enforced at runtime in UTC; an opt-in
+  merge without a request for changes that cannot alter anything live; and an
+  opt-in rollback to the last approved release when a post-deploy readback fails.
+- Release `owner-sha-approval`: note the opt-in exemption for merges that cannot
+  change anything live; deploys still need the exact-SHA yes.
+- Release `release-evidence`: compare live with the repository before preparing,
+  fold any out-of-band upload into source control instead of overwriting it, and
+  prefer the project's deploy-from-merged-commit path over a dashboard upload.
+- Public skills: Cloudflare pin moved from `14472d5` to `47dfc2c`. Only `cf-cli`
+  (use `cf init` and Vite+ for new Workers) and `cloudflare` (Vite+ default;
+  Artifacts now in open beta) changed; the other 19 skills are byte-identical.
+  Manifests updated. The new upstream `artifacts` and `flagship` skills are
+  recorded as candidates, not adopted.
+- Public skills: `playwright-cli` held at `99d4c41`. Upstream changed the skill at
+  `80290e8` (2026-11-26, eval string output) and `e1b5fc9` (2026-12-03, AV1
+  video), but the newest published `@playwright/cli` (0.1.25) predates both.
+- Gamedev: `roblox-rojo-headless-build-test` notes Lune 0.11.2 experimental
+  support for migrated property names such as `MeshContent` (not every
+  migration works); `threejs-headless-render-test`
+  sources re-checked (`three` r187 unchanged, `playwright` 1.65.2 patch).
+- Links not changed: the whole `www.ftc.gov` host returned 404 (home page
+  included) and `celeste.ink` failed its TLS handshake from the review box, so
+  those two citations were left as they are and should be re-checked next week.
+  Roblox Help, Fandom, ACM, SAGE and Khronos pages returned 403 to curl (bot
+  blocking); Roblox Help and Khronos were confirmed readable with a normal fetch.
+  `create.roblox.com` pages returned 502 to parallel curl and loaded normally on
+  retry with a normal fetch.
 
 ## Unreleased — voicelint follow-ups 2026-11-30
 

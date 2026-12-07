@@ -46,6 +46,8 @@ window has one owner, from fresh history through live verification.
 
 Check complete deployment history and unsettled operations before choosing any history-derived release label. Use provider completion timestamps and the project's timezone. Refresh after a pause, approval handoff, failed upload or unknown result; do not reuse stale history just because a ZIP exists. Rebuild if intervening releases invalidate the label. Preserve one deployment owner through upload and verification.
 
+Before preparing, compare what is live with the repository. If the live site carries an out-of-band upload (for example a dashboard deploy) that is not in source control, fold it into the repository through the normal PR process first instead of overwriting it. Where the project deploys from a merged commit through its own deploy path, use that path; the dashboard steps below apply only to projects that still publish an archive by hand.
+
 Prepare only the allowlisted site payload, excluding repository metadata, private briefs and logs. Verify ZIP paths and hashes against the candidate manifest. Select that exact archive in the dashboard, inspect the destination and environment, and confirm the final file list. An upload is not proof of successful publication. On timeout or stale dashboard state, inspect deployment history before retrying; avoid duplicate releases.
 
 Correlate an ambiguous upload with its operation ID, artifact and destination,
