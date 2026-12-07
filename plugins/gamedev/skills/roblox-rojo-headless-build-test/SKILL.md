@@ -5,7 +5,7 @@ description: Build and test a Roblox project from Luau source on a Linux box wit
 
 # Roblox headless build and test (Rojo + Lune)
 
-> Verified on 2026-11-27 (America/Los_Angeles) on a CPU-only Linux box (Debian 13, 8 vCPU, no GPU) with Rojo 7.7.1, Lune 0.11.1, Selene 0.32.0, StyLua 2.6.0, Wally 0.3.2 and TestEZ 0.4.1: lint, 21 unit specs, a Lune-built `.rbxm` mounted by Rojo, and a place round-trip check all passed, and two deliberate reverts (blocked doorway in the data, dropped `Anchored` in the builder) each made the run exit non-zero. Nothing in that run exercised the Roblox engine itself.
+> Verified on 2026-11-27 (America/Los_Angeles) on a CPU-only Linux box (Debian 13, 8 vCPU, no GPU) with Rojo 7.7.1, Lune 0.11.1, Selene 0.32.0, StyLua 2.6.0, Wally 0.3.2 and TestEZ 0.4.1: lint, 21 unit specs, a Lune-built `.rbxm` mounted by Rojo, and a place round-trip check all passed, and two deliberate reverts (blocked doorway in the data, dropped `Anchored` in the builder) each made the run exit non-zero. Nothing in that run exercised the Roblox engine itself. Lune 0.11.2 (released 2026-11-30) can read and set migrated property names such as `MeshPart.MeshContent` next to `MeshId`; if a round-trip check reads the newer name, require Lune 0.11.2 or later.
 
 Roblox Studio does not run on Linux. Rojo and Lune do, so you can lint, unit-test, build a `.rbxl`, and inspect the 3D Instances inside it without Studio, an account, or a GPU.
 

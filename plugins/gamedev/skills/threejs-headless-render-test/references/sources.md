@@ -2,6 +2,7 @@
 
 Checked on 2026-11-30 (America/Los_Angeles). All links returned HTTP 200 that day.
 Versions current that day: `three` 0.187.0 (r187) and `playwright` 1.65.1 on npm.
+Re-checked 2026-12-07: `three` is still 0.187.0; `playwright` 1.65.2 is a patch whose release notes list only dependency bumps for advisories; the method is unchanged.
 
 - three.js documentation (renderers, `WebGLRenderer` options such as `preserveDrawingBuffer` and `antialias`): https://threejs.org/docs/
 - three.js manual, WebGPURenderer (backends and the WebGL fallback): https://threejs.org/manual/#en/webgpurenderer

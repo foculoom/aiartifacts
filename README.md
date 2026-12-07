@@ -1,6 +1,6 @@
 # Foculoom AI Artifacts
 
-**Last reviewed: 2026-11-30 (America/Los_Angeles).** The next monthly upstream review is due 2026-12-07; see [upstream maintenance](docs/skill-delivery/upstream-maintenance.md). This catalog review added first-party skills for human-voice copy, visual sign-off, vision second opinions, usefulness review, exact-SHA owner approval, and audio PR proof of work. They are unreleased source: the published `v0.5.0` tag and existing consumer pins are unchanged.
+**Last reviewed: 2026-12-07 (America/Los_Angeles).** The next monthly upstream review is due 2027-01-04; see [upstream maintenance](docs/skill-delivery/upstream-maintenance.md). This review added the release-gates skill, refreshed the pinned Cloudflare skills and held the Playwright CLI pin. Earlier reviews added first-party skills for human-voice copy, visual sign-off, vision second opinions, usefulness review, exact-SHA owner approval, and audio PR proof of work. They are unreleased source: the published `v0.5.0` tag and existing consumer pins are unchanged.
 
 For the latest cross-session checkpoint, read [HANDOFF.md](HANDOFF.md) before dated historical notes.
 
@@ -209,6 +209,9 @@ and a dependency-free Node linter for stock wording and formulas. Design 0.2.0 a
 [audio PR proof of work](plugins/design/skills/audio-pr-proof-of-work/SKILL.md).
 Release 0.2.0 adds [usefulness review](plugins/release/skills/usefulness-review/SKILL.md)
 and [owner SHA approval](plugins/release/skills/owner-sha-approval/SKILL.md).
+Unreleased Release source adds [release gates](plugins/release/skills/release-gates/SKILL.md):
+one frozen SHA for every gate, one fix round, a read-only live check before an
+owner request, runtime UTC cutoffs and an opt-in rollback on a failed readback.
 These are source candidates. They do not change the published `v0.5.0` tag or
 consumer pins. A clean lint or second opinion is not a quality, authorship or
 accessibility certificate, and it is not permission to merge or deploy.

@@ -15,6 +15,7 @@ store submissions stay owner-only.
 - Local path: `skills/playwright-cli/`
 - Scripts: none. SKILL.md may tell an agent to install `@playwright/cli`; do not treat that as a hook in this snapshot.
 - SKILL.md sha256: `ec07841c9c47b311d9c20111397e69411004e7ea46481aa12f7b9e0510195aa7`
+- Upstream check (December 7, 2026): the skill path changed at `e1b5fc9cb6fead8d494ecfa5a2557a72c5dd76f3` (December 3, 2026): an `eval --format=string` example, `--raw eval` examples without `JSON.stringify`, and AV1 `.mp4` video by default in Chromium. **Held at the current pin**: the newest published `@playwright/cli` (0.1.25, November 18, 2026) predates those changes, so the new text would describe behavior the released CLI does not have. Re-check after the next `@playwright/cli` release.
 
 ## frontend-design
 
@@ -68,11 +69,12 @@ store submissions stay owner-only.
 ## Cloudflare official skills (dry-run only)
 
 - Upstream: https://github.com/cloudflare/skills
-- Commit: `14472d57ac968d1a0322a568077277209b259183` (November 23, 2026, 4:24 PM PT)
+- Commit: `47dfc2ce969bf62acf8bc231198ade4bb02712e0` (December 2, 2026, 2:39 PM PT; refreshed December 7, 2026. Only `cf-cli` and `cloudflare` changed since the previous pin 14472d57ac968d1a0322a568077277209b259183; the other 19 skills are byte-identical at both commits)
 - License: Apache-2.0 (`LICENSE` copied into `licenses/cloudflare/` and each skill folder)
 - Policy: **dry-run only**. Do not run `wrangler deploy`, Pages deploys, or any production publish. Deploy remains owner-only.
 - Skills vendored (21): `agents-sdk`, `basin`, `cf-cli`, `cloudflare`, `cloudflare-app-bootstrap`, `cloudflare-email-service`, `cloudflare-one`, `cloudflare-one-migrations`, `durable-objects`, `frameworks-on-cloudflare`, `gateway-workers`, `k2`, `nextjs-on-cloudflare`, `sandbox-migrate-to-next`, `sandbox-next`, `sandbox-stable`, `web-perf`, `workers-best-practices`, `workers-development`, `workers-profiling`, `wrangler`
 - No executable scripts are shipped in this snapshot.
+- **Not adopted (evaluated December 7, 2026):** the upstream `artifacts` and `flagship` skills added after the previous pin. Adding a skill to this pack is a separate adoption decision; they are recorded here as candidates only.
 - **Not included:** `turnstile-spin`. Its SKILL.md tells agents to run scripts that create Turnstile widgets and secrets (`auth-probe.sh`, `widget-create.sh`, `persist-skill.sh`). That is owner-only infrastructure work, so the skill is omitted rather than left discoverable with a "do not run" note.
 
 ## Official Stripe skills (not vendored)
@@ -104,33 +106,33 @@ is set and `0644` otherwise.
 
 | skill | commit | manifest_sha256 | license | notice |
 | --- | --- | --- | --- | --- |
-| `agents-sdk` | `14472d57ac968d1a0322a568077277209b259183` | `c15093574e99161c1bb9279b83ec8c91f30c3e05b0bdcc6313d0c3ab5a289f40` | `skills/agents-sdk/LICENSE` | |
+| `agents-sdk` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `c15093574e99161c1bb9279b83ec8c91f30c3e05b0bdcc6313d0c3ab5a289f40` | `skills/agents-sdk/LICENSE` | |
 | `app-store-review` | `7197cff003728b660542b37d6b6d0167fe2ec1ed` | `ff075858f5c228d5f005bcf4ea145b37adf6384768605840640b39e540dbe82c` | `skills/app-store-review/LICENSE` | |
-| `basin` | `14472d57ac968d1a0322a568077277209b259183` | `6db555159c9855d141ea45acd2f55e5fc7d7b20709bd840ebe3fbc6fab90f44a` | `skills/basin/LICENSE` | |
-| `cf-cli` | `14472d57ac968d1a0322a568077277209b259183` | `bf93841304901b9af1300c53cbf3ff5da05e10f40f2abaffc2be115644fbab10` | `skills/cf-cli/LICENSE` | |
-| `cloudflare` | `14472d57ac968d1a0322a568077277209b259183` | `a9b58245fc23cd96d99feef351c5731b95f454f64268249d5282f811bdc53000` | `skills/cloudflare/LICENSE` | |
-| `cloudflare-app-bootstrap` | `14472d57ac968d1a0322a568077277209b259183` | `81460010490cce500de0b59f5c9914a3d8ed292bfe0620993d5f63035c6830e9` | `skills/cloudflare-app-bootstrap/LICENSE` | |
-| `cloudflare-email-service` | `14472d57ac968d1a0322a568077277209b259183` | `a91ab52792799e1341391af7d0c838786bb555428631b2d370605942962ad551` | `skills/cloudflare-email-service/LICENSE` | |
-| `cloudflare-one` | `14472d57ac968d1a0322a568077277209b259183` | `d60e177e65ea82398b68e53d65ae233381ce1752be8258b8117e28e366af3839` | `skills/cloudflare-one/LICENSE` | |
-| `cloudflare-one-migrations` | `14472d57ac968d1a0322a568077277209b259183` | `76a1b3f60e933cf3cfc87f8b49037873ecf36b46441007d4ce5aabcb296653d3` | `skills/cloudflare-one-migrations/LICENSE` | |
-| `durable-objects` | `14472d57ac968d1a0322a568077277209b259183` | `32f9b8260f3fd0f1a06478d3ef1bd0e888333229e816a8437c6f6ddf723595ff` | `skills/durable-objects/LICENSE` | |
-| `frameworks-on-cloudflare` | `14472d57ac968d1a0322a568077277209b259183` | `d7a7293d2410000b8e962b7b2a2bf23e9434749894243ce8b9ab6cf60447fa55` | `skills/frameworks-on-cloudflare/LICENSE` | |
+| `basin` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `6db555159c9855d141ea45acd2f55e5fc7d7b20709bd840ebe3fbc6fab90f44a` | `skills/basin/LICENSE` | |
+| `cf-cli` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `a1235705e775074a5f3b359b4dda1cc4591e0641ebe7783c3cace341d99202bf` | `skills/cf-cli/LICENSE` | |
+| `cloudflare` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `9f0f19e39a32b6da900d9ebda2f6c397295e3651854f041ffd2e013053b0c712` | `skills/cloudflare/LICENSE` | |
+| `cloudflare-app-bootstrap` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `81460010490cce500de0b59f5c9914a3d8ed292bfe0620993d5f63035c6830e9` | `skills/cloudflare-app-bootstrap/LICENSE` | |
+| `cloudflare-email-service` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `a91ab52792799e1341391af7d0c838786bb555428631b2d370605942962ad551` | `skills/cloudflare-email-service/LICENSE` | |
+| `cloudflare-one` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `d60e177e65ea82398b68e53d65ae233381ce1752be8258b8117e28e366af3839` | `skills/cloudflare-one/LICENSE` | |
+| `cloudflare-one-migrations` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `76a1b3f60e933cf3cfc87f8b49037873ecf36b46441007d4ce5aabcb296653d3` | `skills/cloudflare-one-migrations/LICENSE` | |
+| `durable-objects` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `32f9b8260f3fd0f1a06478d3ef1bd0e888333229e816a8437c6f6ddf723595ff` | `skills/durable-objects/LICENSE` | |
+| `frameworks-on-cloudflare` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `d7a7293d2410000b8e962b7b2a2bf23e9434749894243ce8b9ab6cf60447fa55` | `skills/frameworks-on-cloudflare/LICENSE` | |
 | `frontend-design` | `41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f` | `1493db36e9bd1ec97016d781912cfa9cb45ec85f5ec47d587213dd9fef7019eb` | `skills/frontend-design/LICENSE.txt` | |
-| `gateway-workers` | `14472d57ac968d1a0322a568077277209b259183` | `7c36ab1ffb4fd002d9477daf98e321d9480987716f7171fbffe65eab953b474c` | `skills/gateway-workers/LICENSE` | |
-| `k2` | `14472d57ac968d1a0322a568077277209b259183` | `6c5df0b1455f38944c9a6a815f0f84b71b91ea5e5a87febbb83992a92f01f023` | `skills/k2/LICENSE` | |
-| `nextjs-on-cloudflare` | `14472d57ac968d1a0322a568077277209b259183` | `fac3b00e0bf31ac245c19e30d1882725cec803df01b3bbbc8e9687c4e17c3b29` | `skills/nextjs-on-cloudflare/LICENSE` | |
+| `gateway-workers` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `7c36ab1ffb4fd002d9477daf98e321d9480987716f7171fbffe65eab953b474c` | `skills/gateway-workers/LICENSE` | |
+| `k2` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `6c5df0b1455f38944c9a6a815f0f84b71b91ea5e5a87febbb83992a92f01f023` | `skills/k2/LICENSE` | |
+| `nextjs-on-cloudflare` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `fac3b00e0bf31ac245c19e30d1882725cec803df01b3bbbc8e9687c4e17c3b29` | `skills/nextjs-on-cloudflare/LICENSE` | |
 | `playwright-cli` | `99d4c415db3794d1c989be16ac4987f4529e3220` | `fa1525492e65e7b1dd6269ebf44dd08febcabf9b2af8a82996ac618a22745c9c` | `skills/playwright-cli/LICENSE` | `skills/playwright-cli/NOTICE, licenses/playwright/NOTICE` |
 | `requesting-code-review` | `bb92a77741419a4ab5f06e711a283343f1ada0c3` | `694d2402cc10b14af0afb2c4025d20a8b9d33971f2b483f464f58fac4597c8b0` | `skills/requesting-code-review/LICENSE` | |
-| `sandbox-migrate-to-next` | `14472d57ac968d1a0322a568077277209b259183` | `a8030db83aaf217ddd85aab9991f4fc0c747f2603b6a9e9e340ca1a2a191bde4` | `skills/sandbox-migrate-to-next/LICENSE` | |
-| `sandbox-next` | `14472d57ac968d1a0322a568077277209b259183` | `fac710633b734512f529d880699849a121f3738e2f30f9f33cde4d80f59ac036` | `skills/sandbox-next/LICENSE` | |
-| `sandbox-stable` | `14472d57ac968d1a0322a568077277209b259183` | `99006ff3b6240de0e157e762daa3e05fd6c95604c7e255d674283da713d34bac` | `skills/sandbox-stable/LICENSE` | |
+| `sandbox-migrate-to-next` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `a8030db83aaf217ddd85aab9991f4fc0c747f2603b6a9e9e340ca1a2a191bde4` | `skills/sandbox-migrate-to-next/LICENSE` | |
+| `sandbox-next` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `fac710633b734512f529d880699849a121f3738e2f30f9f33cde4d80f59ac036` | `skills/sandbox-next/LICENSE` | |
+| `sandbox-stable` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `99006ff3b6240de0e157e762daa3e05fd6c95604c7e255d674283da713d34bac` | `skills/sandbox-stable/LICENSE` | |
 | `security-best-practices` | `5c8f1e26803bcfaffeceef1e7accbcf7e388417a` | `bc209f6dfc0ec6a3042a0fb7c206f4d37d127fff74a6e27e1c844d612d197e01` | `skills/security-best-practices/LICENSE.txt` | |
 | `verification-before-completion` | `3be5aad3dd2400ef23b15680969f4bcd3b6d7b8b` | `f70bc4fba7bcbb832ae42c87b5449bafd0f3303380389bffda89d7d073cfdc71` | `skills/verification-before-completion/LICENSE` | |
-| `web-perf` | `14472d57ac968d1a0322a568077277209b259183` | `b32489e5568dc4c69d7c81baa44a2024494c00cf09e542bebc1cd8c0e9dba91a` | `skills/web-perf/LICENSE` | |
-| `workers-best-practices` | `14472d57ac968d1a0322a568077277209b259183` | `819de30a59182f6476a1d98783ed6ad1ebcd8945383c7feacf71c2daef0e8dcb` | `skills/workers-best-practices/LICENSE` | |
-| `workers-development` | `14472d57ac968d1a0322a568077277209b259183` | `c8a89329ddc7129506262947138d57ca48f041e2df2b07fb78928f1b661c2178` | `skills/workers-development/LICENSE` | |
-| `workers-profiling` | `14472d57ac968d1a0322a568077277209b259183` | `b7bd8a2462a9bcf13aa4f038f6c74ff52617508c6b286fd894f20ce7439e2ec3` | `skills/workers-profiling/LICENSE` | |
-| `wrangler` | `14472d57ac968d1a0322a568077277209b259183` | `7a3dfefbe4da7f8f6d1d280617d56ae0a149f8610b861cdcd3451a27f890ee3f` | `skills/wrangler/LICENSE` | |
+| `web-perf` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `b32489e5568dc4c69d7c81baa44a2024494c00cf09e542bebc1cd8c0e9dba91a` | `skills/web-perf/LICENSE` | |
+| `workers-best-practices` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `819de30a59182f6476a1d98783ed6ad1ebcd8945383c7feacf71c2daef0e8dcb` | `skills/workers-best-practices/LICENSE` | |
+| `workers-development` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `c8a89329ddc7129506262947138d57ca48f041e2df2b07fb78928f1b661c2178` | `skills/workers-development/LICENSE` | |
+| `workers-profiling` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `b7bd8a2462a9bcf13aa4f038f6c74ff52617508c6b286fd894f20ce7439e2ec3` | `skills/workers-profiling/LICENSE` | |
+| `wrangler` | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | `7a3dfefbe4da7f8f6d1d280617d56ae0a149f8610b861cdcd3451a27f890ee3f` | `skills/wrangler/LICENSE` | |
 
 ## License copies
 
