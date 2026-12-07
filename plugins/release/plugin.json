@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "release",
   "version": "0.2.0",
-  "description": "Prepare and verify authorized static-site releases, including a usefulness review and an exact-SHA owner approval, without storing credentials.",
+  "description": "Prepare and verify authorized static-site releases, including review gates on one frozen SHA, a usefulness review and an exact-SHA owner approval, without storing credentials.",
   "author": {
     "name": "Foculoom",
     "url": "https://github.com/foculoom"
@@ -15,14 +15,15 @@
     "verification",
     "evidence",
     "usefulness",
-    "approval"
+    "approval",
+    "gates"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Release",
-        "shortDescription": "Static release evidence and readback",
-        "longDescription": "Prepare and verify authorized static-site releases, including a usefulness review and an exact-SHA owner approval, without storing credentials.",
+        "shortDescription": "Release gates, evidence and readback",
+        "longDescription": "Prepare and verify authorized static-site releases, including review gates on one frozen SHA, a usefulness review and an exact-SHA owner approval, without storing credentials.",
         "developerName": "Foculoom",
         "category": "Productivity",
         "websiteURL": "https://github.com/foculoom/aiartifacts",

@@ -15,7 +15,7 @@ store submissions stay owner-only.
 - Local path: `skills/playwright-cli/`
 - Scripts: none. SKILL.md may tell an agent to install `@playwright/cli`; do not treat that as a hook in this snapshot.
 - SKILL.md sha256: `ec07841c9c47b311d9c20111397e69411004e7ea46481aa12f7b9e0510195aa7`
-- Upstream check (December 7, 2026): the skill path changed at `e1b5fc9cb6fead8d494ecfa5a2557a72c5dd76f3` (December 3, 2026): an `eval --format=string` example, `--raw eval` examples without `JSON.stringify`, and AV1 `.mp4` video by default in Chromium. **Held at the current pin**: the newest published `@playwright/cli` (0.1.25, November 18, 2026) predates those changes, so the new text would describe behavior the released CLI does not have. Re-check after the next `@playwright/cli` release.
+- Upstream check (December 7, 2026): the skill path changed at `80290e838ba588b841e49c0945dc5ac2f2dbc82f` (November 26, 2026: string evaluation results saved as plain text, with an `eval --format=string` example and `--raw eval` examples without `JSON.stringify`) and at `e1b5fc9cb6fead8d494ecfa5a2557a72c5dd76f3` (December 3, 2026: AV1 `.mp4` video by default in Chromium). **Held at the current pin**: the newest published `@playwright/cli` (0.1.25, November 18, 2026) predates those changes, so the new text would describe behavior the released CLI does not have. Re-check after the next `@playwright/cli` release.
 
 ## frontend-design
 
@@ -74,7 +74,7 @@ store submissions stay owner-only.
 - Policy: **dry-run only**. Do not run `wrangler deploy`, Pages deploys, or any production publish. Deploy remains owner-only.
 - Skills vendored (21): `agents-sdk`, `basin`, `cf-cli`, `cloudflare`, `cloudflare-app-bootstrap`, `cloudflare-email-service`, `cloudflare-one`, `cloudflare-one-migrations`, `durable-objects`, `frameworks-on-cloudflare`, `gateway-workers`, `k2`, `nextjs-on-cloudflare`, `sandbox-migrate-to-next`, `sandbox-next`, `sandbox-stable`, `web-perf`, `workers-best-practices`, `workers-development`, `workers-profiling`, `wrangler`
 - No executable scripts are shipped in this snapshot.
-- **Not adopted (evaluated December 7, 2026):** the upstream `artifacts` and `flagship` skills added after the previous pin. Adding a skill to this pack is a separate adoption decision; they are recorded here as candidates only.
+- **Not adopted (evaluated December 7, 2026):** the upstream `artifacts` and `flagship` skills added after the previous pin. Adding a skill to this pack is a separate adoption decision; they are recorded here as candidates only. The pinned `cloudflare` SKILL.md mentions the `artifacts` and `flagship` skills; they are not shipped in this pack, so use the Cloudflare documentation links it gives instead.
 - **Not included:** `turnstile-spin`. Its SKILL.md tells agents to run scripts that create Turnstile widgets and secrets (`auth-probe.sh`, `widget-create.sh`, `persist-skill.sh`). That is owner-only infrastructure work, so the skill is omitted rather than left discoverable with a "do not run" note.
 
 ## Official Stripe skills (not vendored)

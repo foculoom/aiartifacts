@@ -81,7 +81,7 @@ For a product, copy the [voice brief template](templates/project-voice-brief.md)
 .agents/plugins/marketplace.json    Repository plugin catalog
 plugins/editorial/                  Editorial writing and human-voice lint
 plugins/design/                     Identity, experience, visual sign-off, vision, audio and Roblox 3D checks
-plugins/release/                    Release evidence, usefulness review, exact-SHA owner approval
+plugins/release/                    Release gates, evidence, usefulness review, exact-SHA owner approval
 plugins/reporting/                  Private decision reports
 plugins/automation/                 Local scoped credential runner
 plugins/engineering/                Platform boundaries and test-driven development
@@ -104,7 +104,7 @@ This repository's original code is licensed under [Apache-2.0](LICENSE), with ve
 
 ## Release plugin
 
-Release 0.1.0 added `release-evidence`: reuse existing signed-in access, check history before upload, avoid duplicate deployment retries, compare packaged/live hashes, and publish sanitized evidence. Unreleased Release 0.2.0 source adds `usefulness-review` (a VALUE_GATE report for an exact commit) and `owner-sha-approval` (an owner yes must cite that same 40-character SHA). Its optional Python 3.9+ verifier writes a manifest with `--root PAYLOAD --output MANIFEST`, or reads public HTTPS assets with `--manifest MANIFEST --origin https://example.com --output REPORT`. Reports must remain outside the payload. It never deploys, requests credentials, or accepts unexplained host rewrites. Repository snapshot v0.3.0 adds this plugin; Design and Editorial remain at 0.1.0.
+Release 0.1.0 added `release-evidence`: reuse existing signed-in access, check history before upload, avoid duplicate deployment retries, compare packaged/live hashes, and publish sanitized evidence. Unreleased Release 0.2.0 source adds `usefulness-review` (a VALUE_GATE report for an exact commit) and `owner-sha-approval` (an owner yes must cite that same 40-character SHA). Unreleased source also adds `release-gates` (gates on one frozen SHA, one fix round, a read-only live check before the owner request and again before deploying, and rollback). Its optional Python 3.9+ verifier writes a manifest with `--root PAYLOAD --output MANIFEST`, or reads public HTTPS assets with `--manifest MANIFEST --origin https://example.com --output REPORT`. Reports must remain outside the payload. It never deploys, requests credentials, or accepts unexplained host rewrites. Repository snapshot v0.3.0 adds this plugin; Design and Editorial remain at 0.1.0.
 
 ## Reporting plugin
 

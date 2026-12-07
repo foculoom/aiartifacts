@@ -29,10 +29,12 @@ The next monthly upstream review is 2027-01-04.
   Artifacts now in open beta) changed; the other 19 skills are byte-identical.
   Manifests updated. The new upstream `artifacts` and `flagship` skills are
   recorded as candidates, not adopted.
-- Public skills: `playwright-cli` held at `99d4c41`. Upstream changed the skill on
-  2026-12-03, but the newest published `@playwright/cli` (0.1.25) predates it.
-- Gamedev: `roblox-rojo-headless-build-test` notes Lune 0.11.2 support for
-  migrated property names such as `MeshContent`; `threejs-headless-render-test`
+- Public skills: `playwright-cli` held at `99d4c41`. Upstream changed the skill at
+  `80290e8` (2026-11-26, eval string output) and `e1b5fc9` (2026-12-03, AV1
+  video), but the newest published `@playwright/cli` (0.1.25) predates both.
+- Gamedev: `roblox-rojo-headless-build-test` notes Lune 0.11.2 experimental
+  support for migrated property names such as `MeshContent` (not every
+  migration works); `threejs-headless-render-test`
   sources re-checked (`three` r187 unchanged, `playwright` 1.65.2 patch).
 - Links not changed: the whole `www.ftc.gov` host returned 404 (home page
   included) and `celeste.ink` failed its TLS handshake from the review box, so
