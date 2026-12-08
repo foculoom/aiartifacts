@@ -177,3 +177,11 @@ Source control rule for all Foculoom and Noraze sites and apps (from the owner):
 5. Never commit secrets, API keys, tokens, or affiliate account credentials. Public affiliate links are fine.
 6. Each repo has at most one open pull request. If one is already open and its description names you as the owner, add your work to it; otherwise wait until it merges. Open a second one only with my OK.
 7. End each task by giving me the pull request link and the branch name.
+
+## Handing off source changes
+
+Commit each coherent change worth keeping on a named feature branch and push it while work is underway. Before switching agents or machines, check staged, unstaged and untracked source, stashes, and commits held only on local or detached heads. Check the full local commit SHA against the branch on the canonical remote.
+
+In the owning issue or pull request, record the branch, full SHA, tests and their results or gaps, and the next action. A different agent fetches the named branch into a clean repository and inspects the change at that exact SHA. Record the receiving agent and result. If the branch has advanced, record its new tip and confirm the handed-off commit is reachable from it.
+
+If a repository protection blocks publication, record the affected paths, who owns the blocker, and the next step. When a handoff must happen first, put the permitted change in an approved private recovery bundle, record its locator and SHA-256, and have the receiver restore and verify the original commit in an empty repository. Keep credentials out of the bundle and follow the existing PR, review and release rules.
