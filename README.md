@@ -71,7 +71,22 @@ The repository's [marketplace catalog](.agents/plugins/marketplace.json) lists t
 codex plugin marketplace add ./
 ```
 
-Then install **Editorial** from that marketplace in the ChatGPT desktop app. For the first tagged release, use `codex plugin marketplace add foculoom/aiartifacts --ref v0.1.0` to follow a versioned snapshot. The catalog is a repository distribution channel; appearing here does not mean the plugin has been published to the universal Plugins Directory.
+For reproducible use, start with the [latest tagged snapshot](https://github.com/foculoom/aiartifacts/releases/latest), currently `v0.5.0`:
+
+```bash
+codex plugin marketplace add foculoom/aiartifacts --ref v0.5.0
+```
+
+Then install **Editorial** or another plugin present in that snapshot. The tagged
+catalog contains Editorial, Design, Release, Reporting, and Automation. The
+catalog on `main` also describes unreleased source, including the visual-review
+router and Release Gates, which are **not** in `v0.5.0`. To evaluate unreleased
+source, check out an exact commit locally and use the local marketplace command
+above. Preserve existing tested consumer pins until an update passes the
+consumer's own checks.
+
+The catalog is a repository distribution channel, not a universal Plugins
+Directory listing.
 
 For a product, copy the [voice brief template](templates/project-voice-brief.md) into that product's repository and fill it with its private context. Cite the exact artifact revision and chosen profile in review records. The [Codex agent template](agents/codex/editorial_reviewer.toml) is an optional separate install: copy it to the product's `.codex/agents/` directory if that role is useful. Installing the plugin does not install that agent automatically.
 
@@ -104,7 +119,7 @@ This repository's original code is licensed under [Apache-2.0](LICENSE), with ve
 
 ## Release plugin
 
-Release 0.1.0 added `release-evidence`: reuse existing signed-in access, check history before upload, avoid duplicate deployment retries, compare packaged/live hashes, and publish sanitized evidence. Unreleased Release 0.2.0 source adds `usefulness-review` (a VALUE_GATE report for an exact commit) and `owner-sha-approval` (an owner yes must cite that same 40-character SHA). Unreleased source also adds `release-gates` (gates on one frozen SHA, one fix round, a read-only live check before the owner request and again before deploying, and rollback). Its optional Python 3.9+ verifier writes a manifest with `--root PAYLOAD --output MANIFEST`, or reads public HTTPS assets with `--manifest MANIFEST --origin https://example.com --output REPORT`. Reports must remain outside the payload. It never deploys, requests credentials, or accepts unexplained host rewrites. Repository snapshot v0.3.0 adds this plugin; Design and Editorial remain at 0.1.0.
+Release 0.1.0 added `release-evidence`: reuse existing signed-in access, check history before upload, avoid duplicate deployment retries, compare packaged/live hashes, and publish sanitized evidence. Unreleased Release 0.2.0 source adds `usefulness-review` (a VALUE_GATE report for an exact commit) and `owner-sha-approval` (an owner yes must cite that same 40-character SHA). Unreleased source also adds `release-gates` (gates on one frozen SHA, one fix round, a read-only live check before the owner request and again before deploying, and rollback). The optional `release-evidence` Python 3.9+ verifier writes a manifest with `--root PAYLOAD --output MANIFEST`, or reads public HTTPS assets with `--manifest MANIFEST --origin https://example.com --output REPORT`. Reports must remain outside the payload. It never deploys, requests credentials, or accepts unexplained host rewrites. Repository snapshot v0.3.0 adds this plugin; Design and Editorial remain at 0.1.0.
 
 ## Reporting plugin
 
