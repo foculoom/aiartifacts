@@ -18,7 +18,7 @@ has written into its own rules. This skill grants no merge or deploy authority.
 - Treat the repository as the source of truth. Name the owning agent or person in
   the PR description. If the project allows only one open PR per repository and
   one is already open, only that PR's named owner adds commits to it; everyone
-  else waits for it to merge or close, or files an issue.
+  else waits for it to merge or close, or files an issue; a second open PR needs the owner's approval where the project allows it at all.
 - For any story-driven product, get the narrative or experience spec before the
   build starts, so reviewers judge against a frozen intent.
 

@@ -1,5 +1,26 @@
 # Maintainer handoff
 
+## Stable install guidance and release clarifications — December 11, 2026
+
+Prepared on `stableinstall` from `39fcbeac806e7c29771947abe9a1ecba2f098299`.
+The public release metadata identifies `v0.5.0` at
+`9e8d33c829698c2a3a4a8304bf65da07d610d174` (October 24 UTC).
+Start new users with the tagged catalog; reserve an exact checkout for
+unreleased behavior. Clarify the release-evidence verifier and the
+second-PR owner decision from #63 without changing repository permissions.
+
+Checked both catalog JSONs and every declared plugin path against their Git
+trees. The tag contains five plugins and excludes the visual-review router
+and Release Gates; the source catalog contains nine. Run the router tests
+from `plugins/design/skills/experience-review` with
+`python3 -m unittest discover -s tests -v`; the six tests passed in a clean
+checkout during this change. `git diff --check` passed. These are local source
+checks, not a consumer installation or a rendered review.
+
+Waiting for independent review on the exact draft head. No new package,
+tag, public distribution, installed update, private product evidence or
+consumer pin change is part of this draft.
+
 ## First-visit storefront review — December 3, 2026
 
 Source-only candidate from clean main `6ede65e81709e50f9af4be44b89a7ea20fff3b33`.
